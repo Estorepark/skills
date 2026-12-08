@@ -113,6 +113,7 @@ File format, defaults and the declarative update: [menu-file.md](menu-file.md).
 | `--no-input` | Disable interactive surfaces (CI). A non-empty `CI` variable does the same. |
 | `--yes` | Approve live-changing operations without asking (`publish`, `rollback`, `menu create` / `update` / `delete`) |
 | `--api <url>` `--accounts <url>` | Environment roots (env: `ESTOREPARK_API_BASE` / `ESTOREPARK_ACCOUNTS_BASE`) |
+| `--account-api <url>` | Account API root (env: `ESTOREPARK_ACCOUNT_API_BASE`). Optional: derived from the `--api` root (`admin.` → `api.`) when not given |
 | `-h, --help` | Help |
 | `--version` | CLI version (when no command is given; `--version-cli` is a synonym) |
 
