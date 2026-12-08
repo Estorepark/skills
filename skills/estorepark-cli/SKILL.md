@@ -161,6 +161,7 @@ command has a full non-interactive equivalent and none of them require a TTY.
 | `<theme>/.estorepark/theme.json` | Which store and theme the folder is bound to |
 | `<theme>/.estorepark/theme.zip` | Default output of `theme package` — excluded from the bundle |
 | `ESTOREPARK_API_BASE` / `ESTOREPARK_ACCOUNTS_BASE` | Environment roots (`--api` / `--accounts` win) |
+| `ESTOREPARK_ACCOUNT_API_BASE` | Account API root (`--account-api` wins); optional, derived from the API root when unset |
 | `ESTOREPARK_CONFIG_HOME` | Moves the config directory (tests + CI) |
 
 `.estorepark/` is the only directory the CLI owns; do not hand-edit its contents.

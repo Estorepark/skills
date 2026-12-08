@@ -29,6 +29,7 @@ The exit code and the error code are **separate axes**; read both.
 | `NO_STORE_SELECTED` | No active store | `estorepark store use <slug>` or `--store <slug>` |
 | `STORE_NOT_FOUND` | The given slug is not among the reachable stores | `estorepark store list` |
 | `NO_STORES` | The account can reach no stores | Nothing to fix in the CLI; tell the user |
+| `ACCOUNT_API_NOT_CONFIGURED` | The Account API address cannot be derived for this environment (the panel address does not start with `admin.`) and none was given | Set `accountApi` for the environment in `environments.json`, or pass `--account-api <url>` / `ESTOREPARK_ACCOUNT_API_BASE` |
 | `NO_THEME` | The folder is not bound to a theme, or no theme could be selected | `theme init` or `--theme <id>` |
 | `NO_VERSIONS` | The theme has no release history | Nothing to roll back to; `publish` first |
 | `VERSION_NOT_FOUND` | The requested version is not in the history | List with `theme versions` |
@@ -43,6 +44,8 @@ The exit code and the error code are **separate axes**; read both.
 | Code | Meaning | What to do |
 | ---- | ------- | ---------- |
 | `ABORTED` | "No" at the confirmation box | Nothing was changed; do not ask again |
+| `CLI_UPGRADE_REQUIRED` | The platform no longer accepts this CLI version (versions up to 0.6.0 called an address that is now closed to access tokens). `message` is the platform's own (Turkish) text | Update: `npm install -g @estorepark/cli@latest`. Logging in again does **not** help — do not suggest it |
+| `STORE_API_UNAVAILABLE` | The store's Admin API address is missing or unusable: the store has no platform-assigned domain, the address returned for it is not a valid Admin API address, or it still answers 404 after the store list was refreshed once | Nothing to fix with flags; tell the user and have them check the store's domain in the admin panel |
 | `MENU_ALREADY_EXISTS` | `menu create`: a menu with this handle already exists | Use `menu update <handle> --file …` — run `menu get` first, the update replaces the whole menu |
 | `MENU_INVALID` | The store rejected the menu file's content. `message` is the store's own (Turkish) text | Read `error.reason` — the rule token (`MENU_DEPTH_EXCEEDED`, `MENU_ITEM_URL_INVALID`, `MENU_ITEM_AUTOFILL_INVALID_TARGET`, …; full list in [menu-file.md](menu-file.md)) — and fix that rule in the file. No `reason` → the file holds a value the API does not know (an undefined `kind` or enum string, a wrongly typed optional field) |
 | `THEME_INVALID` | The bundle failed structural validation before upload | Fix what `estorepark theme check` reports |
@@ -53,7 +56,7 @@ The exit code and the error code are **separate axes**; read both.
 | `RATE_LIMITED` | 429 | Wait; do not retry in a loop |
 | `GRAPHQL_ERROR` | Server-side business rule rejection | Pass the message to the user |
 | `INTERNAL_SERVER_ERROR` | 5xx | Environment problem |
-| `BAD_RESPONSE` / `EMPTY_RESPONSE` | Response unreadable or empty | Usually a wrong `--api` / `--accounts` root, or an unreachable environment |
+| `BAD_RESPONSE` / `EMPTY_RESPONSE` | Response unreadable or empty | Usually a wrong `--api` / `--accounts` / `--account-api` root, or an unreachable environment |
 | `UNEXPECTED` | Unclassified failure | Relay the message as-is |
 
 ## Warning codes (`ok: true`)
